@@ -50,8 +50,23 @@ public class Complaint {
     @Column(length = 50)
     private String room;
 
-    @Column(length = 100)
+    /**
+     * Legacy free-text department label.
+     */
+    @Column(length = 150)
     private String department;
+
+    /**
+     * Stable reference into the Department master list.
+     */
+    @Column(length = 40)
+    private String departmentCode;
+
+    /**
+     * Required only when departmentCode = "OTHER".
+     */
+    @Column(columnDefinition = "TEXT")
+    private String otherDepartmentDescription;
 
     @Column(length = 100)
     private String hostel;
@@ -82,16 +97,34 @@ public class Complaint {
     @Column(length = 255)
     private String videoOriginalName;
 
-    @Column(nullable = false, updatable = false)
+    // Emergency complaint indicator
+    @Column(nullable = false)
+    @Builder.Default
+    private Boolean isEmergency = false;
+
+    // Complaint submission date and time
+    @Column(name = "submitted_at")
     private LocalDateTime submittedAt;
 
-    @OneToMany(mappedBy = "complaint", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+    @OneToMany(
+        mappedBy = "complaint",
+        cascade = CascadeType.ALL,
+        orphanRemoval = true,
+        fetch = FetchType.LAZY
+    )
     @Builder.Default
     @OrderBy("createdAt ASC")
     private List<ComplaintTimeline> timeline = new ArrayList<>();
 
+    // Automatically set submission time
     @PrePersist
     protected void onCreate() {
-        this.submittedAt = LocalDateTime.now();
+        if (this.submittedAt == null) {
+            this.submittedAt = LocalDateTime.now();
+        }
+
+        if (this.isEmergency == null) {
+            this.isEmergency = false;
+        }
     }
 }

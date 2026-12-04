@@ -11,5 +11,9 @@ public class ComplaintStatusUpdateRequest {
 
     private String assignedTo;
 
+    private String departmentCode;
+
+    private String otherDepartmentDescription;
+
     private String note;
 }

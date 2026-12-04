@@ -1,12 +1,21 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="gu" xmlns:th="http://www.thymeleaf.org">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Admin Dashboard | Mari-Fariyaad Estate Management</title>
+  <title data-i18n="adb_page_title">Admin Dashboard | Mari-Fariyaad Estate Management</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-  <link href="/static/css/custom.css" rel="stylesheet" th:href="@{/css/custom.css}">
+  <link href="../static/css/custom.css" rel="stylesheet" th:href="@{/css/custom.css}">
+  <script>
+    (function() {
+      var l = "gu";
+      try {
+        l = localStorage.getItem("gvp_lang") || (document.cookie.match(/(?:^|;\s*)gvp_lang=([a-z]{2})/) || [])[1] || "gu";
+      } catch(e){}
+      document.documentElement.lang = l;
+    })();
+  </script>
 </head>
 <body id="adminDashboardContainer">
 
@@ -17,118 +26,158 @@
         <div class="d-flex align-items-center gap-2 mb-4 px-2">
           <img src="https://www.gujaratvidyapith.org/assets/images/gujarat-vidyapith-logo.png" alt="GVP" style="height: 38px;" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/f/f8/Gujarat_Vidyapith_Logo.png';"/>
           <div>
-            <div class="fw-bold text-dark lh-1">Mari-Fariyaad</div>
-            <small class="text-danger fw-bold">Admin Portal</small>
+            <div class="fw-bold text-dark lh-1" data-i18n="brand_name">Mari-Fariyaad</div>
+            <small class="text-danger fw-bold" data-i18n="nav_admin_db">Admin Portal</small>
           </div>
         </div>
 
         <nav class="nav flex-column gap-1 mb-auto">
-          <a href="#" class="admin-sidebar-item active" data-admin-tab="dashboard"><i class="bi bi-speedometer2"></i> Dashboard</a>
-          <a href="/departments.html" class="admin-sidebar-item"><i class="bi bi-building"></i> Departments</a>
-          <a href="/hostels.html" class="admin-sidebar-item"><i class="bi bi-house-door"></i> Hostels</a>
-          <a href="#" class="admin-sidebar-item" data-admin-tab="categories"><i class="bi bi-tags"></i> Categories</a>
-          <a href="#" class="admin-sidebar-item" data-admin-tab="reports"><i class="bi bi-bar-chart"></i> Reports</a>
-          <a href="/profile.html" class="admin-sidebar-item"><i class="bi bi-person"></i> Profile</a>
+          <a href="#" class="admin-sidebar-item active" data-admin-tab="dashboard"><i class="bi bi-speedometer2"></i> <span data-i18n="adb_tab_dashboard">Dashboard Overview</span></a>
+          <a href="#" class="admin-sidebar-item" data-admin-tab="categories"><i class="bi bi-tags"></i> <span data-i18n="adb_tab_categories">Category Breakdown</span></a>
+          <a href="#" class="admin-sidebar-item" data-admin-tab="reports"><i class="bi bi-bar-chart"></i> <span data-i18n="adb_tab_reports">Reports &amp; Analytics</span></a>
+          <a href="#" class="admin-sidebar-item" data-admin-tab="departments"><i class="bi bi-building"></i> <span data-i18n="adb_tab_departments">Manage Departments</span></a>
+          <a href="#" class="admin-sidebar-item" data-admin-tab="users"><i class="bi bi-people"></i> <span data-i18n="adb_tab_users">Registered Users</span></a>
+          <a href="#" class="admin-sidebar-item" data-admin-tab="contacts"><i class="bi bi-envelope-paper"></i> <span data-i18n="adb_tab_contacts">Contact Inquiries</span></a>
+          <a href="/departments.html" th:href="@{/departments.html}" class="admin-sidebar-item"><i class="bi bi-box-arrow-up-right"></i> <span data-i18n="nav_departments">Departments</span></a>
+          <a href="/hostels.html" th:href="@{/hostels.html}" class="admin-sidebar-item"><i class="bi bi-house-door"></i> <span data-i18n="nav_hostels">Hostels</span></a>
+          <a href="/profile.html" th:href="@{/profile.html}" class="admin-sidebar-item"><i class="bi bi-person"></i> <span data-i18n="nav_profile">Profile</span></a>
         </nav>
 
         <div class="pt-3 border-top mt-3">
-          <a href="#" data-action="logout" class="admin-sidebar-item text-danger"><i class="bi bi-box-arrow-left"></i> Exit Admin</a>
+          <a href="#" data-action="logout" class="admin-sidebar-item text-danger"><i class="bi bi-box-arrow-left"></i> <span data-i18n="admin_exit_link">Exit Admin</span></a>
         </div>
       </div>
 
       <!-- MAIN CONTENT -->
-      <div class="col-lg-10 col-md-9 p-4">
+      <div class="col-lg-10 col-md-9 p-3 p-md-4">
         <!-- TOP NAV -->
-        <div class="d-flex justify-content-between align-items-center pb-3 mb-4 border-bottom">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pb-3 mb-4 border-bottom">
           <div>
-            <h3 class="font-heading fw-bold mb-0">Estate Maintenance Dashboard</h3>
-            <small class="text-muted">Gujarat Vidyapith Campus & Infrastructure Control Panel</small>
+            <h3 class="font-heading fw-bold mb-0" data-i18n="adb_header_title">Estate Maintenance Dashboard</h3>
+            <small class="text-muted" data-i18n="adb_header_subtitle">Gujarat Vidyapith Campus &amp; Infrastructure Control Panel</small>
           </div>
-          <div class="d-flex align-items-center gap-2">
+          <div class="d-flex align-items-center gap-2 flex-wrap">
             <div class="btn-group btn-group-sm" role="group">
               <button type="button" class="btn btn-outline-secondary lang-btn" data-lang="gu" onclick="switchLanguage('gu')">ગુજરાતી</button>
               <button type="button" class="btn btn-outline-secondary lang-btn" data-lang="en" onclick="switchLanguage('en')">EN</button>
               <button type="button" class="btn btn-outline-secondary lang-btn" data-lang="hi" onclick="switchLanguage('hi')">हिन्दी</button>
             </div>
-            <span class="badge bg-danger p-2"><i class="bi bi-shield-lock me-1"></i> Admin Officer</span>
-            <button id="themeToggleBtn" class="btn btn-outline-secondary btn-sm"><i class="bi bi-moon-stars"></i></button>
+            <span class="badge bg-danger p-2"><i class="bi bi-shield-lock me-1"></i> <span data-i18n="adb_officer_badge">Admin Officer</span></span>
           </div>
         </div>
+
+        <div id="adminGlobalAlert"></div>
 
         <!-- DASHBOARD TAB -->
         <div id="adminTabDashboard" class="admin-tab-panel">
-
-        <!-- STATS CARDS -->
-        <div class="row g-3 mb-4">
-          <div class="col-md-3">
-            <div class="gvp-card p-3 border-start border-4 border-primary">
-              <div class="text-muted small">Total Complaints</div>
-              <div class="fs-2 fw-bold text-dark" id="adminStatTotal">0</div>
+          <!-- STATS CARDS -->
+          <div class="row g-3 mb-4">
+            <div class="col-md-3 col-6">
+              <div class="gvp-card p-3 border-start border-4 border-primary">
+                <div class="text-muted small" data-i18n="adb_stat_total">Total Complaints</div>
+                <div class="fs-2 fw-bold text-dark" id="adminStatTotal">0</div>
+              </div>
             </div>
-          </div>
-          <div class="col-md-3">
-            <div class="gvp-card p-3 border-start border-4 border-warning">
-              <div class="text-muted small">Pending Action</div>
-              <div class="fs-2 fw-bold text-warning" id="adminStatPending">0</div>
+            <div class="col-md-3 col-6">
+              <div class="gvp-card p-3 border-start border-4 border-warning">
+                <div class="text-muted small" data-i18n="adb_stat_pending">Pending Action</div>
+                <div class="fs-2 fw-bold text-warning" id="adminStatPending">0</div>
+              </div>
             </div>
-          </div>
-          <div class="col-md-3">
-            <div class="gvp-card p-3 border-start border-4 border-info">
-              <div class="text-muted small">Assigned / In Progress</div>
-              <div class="fs-2 fw-bold text-info" id="adminStatProgress">0</div>
+            <div class="col-md-3 col-6">
+              <div class="gvp-card p-3 border-start border-4 border-info">
+                <div class="text-muted small" data-i18n="adb_stat_progress">Assigned / In Progress</div>
+                <div class="fs-2 fw-bold text-info" id="adminStatProgress">0</div>
+              </div>
             </div>
-          </div>
-          <div class="col-md-3">
-            <div class="gvp-card p-3 border-start border-4 border-success">
-              <div class="text-muted small">Resolved</div>
-              <div class="fs-2 fw-bold text-success" id="adminStatResolved">0</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- COMPLAINT LIST & MANAGE TABLE -->
-        <div class="gvp-card p-4">
-          <div class="d-flex justify-content-between align-items-center mb-3">
-            <h5 class="fw-bold text-dark mb-0"><i class="bi bi-list-task me-2"></i> All Active Complaints</h5>
-            <div class="d-flex gap-2">
-              <input type="text" id="adminFilterInput" class="form-control form-control-sm" placeholder="Filter by ticket or email..." style="width: 220px;"/>
+            <div class="col-md-3 col-6">
+              <div class="gvp-card p-3 border-start border-4 border-success">
+                <div class="text-muted small" data-i18n="adb_stat_resolved">Resolved</div>
+                <div class="fs-2 fw-bold text-success" id="adminStatResolved">0</div>
+              </div>
             </div>
           </div>
 
-          <div class="table-responsive">
-            <table class="table table-hover align-middle">
-              <thead class="table-dark">
-                <tr>
-                  <th>Ticket ID</th>
-                  <th>Title & Category</th>
-                  <th>Submitted By</th>
-                  <th>Building</th>
-                  <th>Status</th>
-                  <th>Action</th>
-                </tr>
-              </thead>
-              <tbody id="adminComplaintsTbody">
-                <!-- Populated by JS -->
-              </tbody>
-            </table>
+          <!-- COMPLAINT LIST & MANAGE TABLE -->
+          <div class="gvp-card p-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+              <h5 class="fw-bold text-dark mb-0"><i class="bi bi-list-task me-2"></i> <span data-i18n="adb_heading_complaints">All Active Complaints</span></h5>
+              <button type="button" class="btn btn-sm btn-success" onclick="exportAdminExcel()">
+                <i class="bi bi-file-earmark-excel-fill me-1"></i> <span data-i18n="adb_btn_export_excel">Export to Excel</span>
+              </button>
+            </div>
+
+            <!-- Search & Filters -->
+            <div class="row g-2 mb-3">
+              <div class="col-md-4">
+                <input type="text" id="adminFilterInput" class="form-control form-control-sm" placeholder="Filter by ticket or email..." data-i18n-placeholder="adb_filter_placeholder"/>
+              </div>
+              <div class="col-md-2">
+                <select id="adminStatusFilter" class="form-select form-select-sm">
+                  <option value="ALL" data-i18n="status_all">All Statuses</option>
+                  <option value="Pending" data-i18n="status_pending">Pending</option>
+                  <option value="Assigned" data-i18n="status_assigned">Assigned</option>
+                  <option value="In Progress" data-i18n="status_progress">In Progress</option>
+                  <option value="Resolved" data-i18n="status_resolved">Resolved</option>
+                  <option value="Rejected" data-i18n="status_rejected">Rejected</option>
+                </select>
+              </div>
+              <div class="col-md-3">
+                <select id="adminDepartmentFilter" class="form-select form-select-sm">
+                  <option value="ALL" data-i18n="adb_all_departments">All Departments</option>
+                </select>
+              </div>
+              <div class="col-md-2">
+                <select id="adminPriorityFilter" class="form-select form-select-sm">
+                  <option value="ALL" data-i18n="adb_all_priorities">All Priorities</option>
+                  <option value="Normal">Normal</option>
+                  <option value="Emergency" data-i18n="priority_emergency">Emergency</option>
+                </select>
+              </div>
+              <div class="col-md-1 d-grid">
+                <button type="button" id="adminFilterResetBtn" class="btn btn-sm btn-outline-secondary" data-i18n="btn_reset">Reset</button>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="table table-hover align-middle">
+                <thead class="table-dark">
+                  <tr>
+                    <th data-i18n="adb_col_ticket">Ticket ID</th>
+                    <th data-i18n="adb_col_category">Title &amp; Category</th>
+                    <th data-i18n="adb_col_submitted_by">Submitted By</th>
+                    <th data-i18n="adb_col_building">Building / Dept</th>
+                    <th data-i18n="adb_col_status">Status</th>
+                    <th data-i18n="adb_col_action">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="adminComplaintsTbody">
+                  <tr><td colspan="6" class="text-center py-4 text-muted" data-i18n="loading_text">Loading...</td></tr>
+                </tbody>
+              </table>
+            </div>
           </div>
-        </div>
         </div>
         <!-- /DASHBOARD TAB -->
 
         <!-- CATEGORIES TAB -->
         <div id="adminTabCategories" class="admin-tab-panel" style="display:none;">
           <div class="gvp-card p-4">
-            <h5 class="fw-bold text-dark mb-3"><i class="bi bi-tags me-2"></i> Complaints by Category</h5>
-            <p class="text-muted small">Breakdown of all complaints filed so far, grouped by category. Click a category to jump back to the Dashboard filtered to it.</p>
+            <h5 class="fw-bold text-dark mb-3"><i class="bi bi-tags me-2"></i> <span data-i18n="adb_cat_breakdown_title">Complaints by Category</span></h5>
+            <p class="text-muted small" data-i18n="adb_cat_breakdown_desc">Breakdown of all complaints filed so far, grouped by category.</p>
             <div class="table-responsive">
               <table class="table table-hover align-middle">
                 <thead class="table-dark">
-                  <tr><th>Category</th><th>Total</th><th>Pending</th><th>Assigned / In Progress</th><th>Resolved</th><th>Rejected</th></tr>
+                  <tr>
+                    <th data-i18n="th_category">Category</th>
+                    <th data-i18n="th_total">Total</th>
+                    <th data-i18n="status_pending">Pending</th>
+                    <th data-i18n="adb_stat_progress">Assigned / In Progress</th>
+                    <th data-i18n="status_resolved">Resolved</th>
+                    <th data-i18n="status_rejected">Rejected</th>
+                  </tr>
                 </thead>
-                <tbody id="adminCategoriesTbody">
-                  <!-- Populated by JS -->
-                </tbody>
+                <tbody id="adminCategoriesTbody"></tbody>
               </table>
             </div>
           </div>
@@ -138,25 +187,115 @@
         <!-- REPORTS TAB -->
         <div id="adminTabReports" class="admin-tab-panel" style="display:none;">
           <div class="gvp-card p-4 mb-3">
-            <h5 class="fw-bold text-dark mb-3"><i class="bi bi-bar-chart me-2"></i> Status Summary Report</h5>
-            <p class="text-muted small">Overall resolution performance across every complaint currently in the system.</p>
-            <div class="row g-3 mb-3" id="adminReportStatusSummary"><!-- Populated by JS --></div>
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+              <div>
+                <h5 class="fw-bold text-dark mb-1"><i class="bi bi-bar-chart me-2"></i> <span data-i18n="adb_reports_title">Performance &amp; Resolution Overview</span></h5>
+                <p class="text-muted small mb-0" data-i18n="adb_header_subtitle">Gujarat Vidyapith Campus &amp; Infrastructure Control Panel</p>
+              </div>
+              <button type="button" class="btn btn-sm btn-success" onclick="exportAdminExcel()">
+                <i class="bi bi-file-earmark-excel-fill me-1"></i> <span data-i18n="adb_btn_export_excel">Export to Excel</span>
+              </button>
+            </div>
+            <div class="row g-3 mb-3" id="adminReportStatusSummary"></div>
           </div>
-          <div class="gvp-card p-4">
-            <h5 class="fw-bold text-dark mb-3"><i class="bi bi-building me-2"></i> Complaints by Building</h5>
+          <div class="gvp-card p-4 mb-3">
+            <h5 class="fw-bold text-dark mb-3"><i class="bi bi-building me-2"></i> <span data-i18n="adb_reports_by_building">Complaints by Campus Building / Department</span></h5>
             <div class="table-responsive">
               <table class="table table-hover align-middle">
                 <thead class="table-dark">
-                  <tr><th>Building</th><th>Total</th><th>Pending</th><th>Assigned / In Progress</th><th>Resolved</th><th>Rejected</th></tr>
+                  <tr>
+                    <th data-i18n="th_building">Building</th>
+                    <th data-i18n="th_total">Total</th>
+                    <th data-i18n="status_pending">Pending</th>
+                    <th data-i18n="adb_stat_progress">Assigned / In Progress</th>
+                    <th data-i18n="status_resolved">Resolved</th>
+                    <th data-i18n="status_rejected">Rejected</th>
+                  </tr>
                 </thead>
-                <tbody id="adminReportBuildingTbody">
-                  <!-- Populated by JS -->
-                </tbody>
+                <tbody id="adminReportBuildingTbody"></tbody>
               </table>
             </div>
           </div>
         </div>
         <!-- /REPORTS TAB -->
+
+        <!-- DEPARTMENTS MANAGEMENT TAB -->
+        <div id="adminTabDepartments" class="admin-tab-panel" style="display:none;">
+          <div class="gvp-card p-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+              <div>
+                <h5 class="fw-bold text-dark mb-1"><i class="bi bi-building-gear me-2"></i> <span data-i18n="adb_dept_mgmt_title">Department Master List &amp; Administrators</span></h5>
+                <p class="text-muted small mb-0" data-i18n="adb_dept_mgmt_desc">Every department has exactly one assigned administrator.</p>
+              </div>
+              <button type="button" class="btn btn-sm btn-gvp-primary" onclick="openDepartmentModal()">
+                <i class="bi bi-plus-circle me-1"></i> <span data-i18n="adb_btn_add_dept">Add Department</span>
+              </button>
+            </div>
+            <div id="adminDeptAlert"></div>
+            <div class="table-responsive">
+              <table class="table table-hover align-middle">
+                <thead class="table-dark">
+                  <tr>
+                    <th data-i18n="adb_col_dept_code">Code</th>
+                    <th data-i18n="adb_col_dept_name">Department Name</th>
+                    <th data-i18n="adb_col_dept_admin">Assigned Administrator</th>
+                    <th data-i18n="table_status">Status</th>
+                    <th data-i18n="table_actions">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="adminDepartmentsTbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <!-- /DEPARTMENTS TAB -->
+
+        <!-- REGISTERED USERS TAB -->
+        <div id="adminTabUsers" class="admin-tab-panel" style="display:none;">
+          <div class="gvp-card p-4">
+            <h5 class="fw-bold text-dark mb-3"><i class="bi bi-people me-2"></i> <span data-i18n="adb_users_title">Registered Campus Users</span></h5>
+            <div id="adminUsersAlert"></div>
+            <div class="table-responsive">
+              <table class="table table-hover align-middle">
+                <thead class="table-dark">
+                  <tr>
+                    <th data-i18n="label_name">Full Name</th>
+                    <th data-i18n="label_email">Email</th>
+                    <th data-i18n="label_mobile">Mobile Number</th>
+                    <th data-i18n="register_role_label">Role / Capacity</th>
+                    <th data-i18n="adb_col_complaints_count">Complaints</th>
+                    <th data-i18n="table_status">Status</th>
+                    <th data-i18n="table_actions">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="adminUsersTbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <!-- /USERS TAB -->
+
+        <!-- CONTACT INQUIRIES TAB -->
+        <div id="adminTabContacts" class="admin-tab-panel" style="display:none;">
+          <div class="gvp-card p-4">
+            <h5 class="fw-bold text-dark mb-3"><i class="bi bi-envelope-paper me-2"></i> <span data-i18n="adb_contacts_title">Contact Inquiries</span></h5>
+            <div class="table-responsive">
+              <table class="table table-hover align-middle">
+                <thead class="table-dark">
+                  <tr>
+                    <th data-i18n="label_name">Full Name</th>
+                    <th data-i18n="label_email">Email</th>
+                    <th data-i18n="contact_subject_label">Subject</th>
+                    <th data-i18n="contact_msg_label">Message</th>
+                    <th data-i18n="track_lbl_date_submitted">Date</th>
+                  </tr>
+                </thead>
+                <tbody id="adminContactsTbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <!-- /CONTACTS TAB -->
 
       </div>
     </div>
@@ -167,36 +306,121 @@
     <div class="modal-dialog">
       <div class="modal-content p-3">
         <div class="modal-header border-0">
-          <h5 class="modal-title fw-bold" id="modalComplaintTitle">Update Ticket</h5>
+          <h5 class="modal-title fw-bold" id="modalComplaintTitle" data-i18n="adb_modal_status_title">Update Ticket</h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
         </div>
         <div class="modal-body">
           <input type="hidden" id="modalComplaintId">
           <div class="mb-3">
-            <label class="form-label fw-semibold">Assign Estate Technician / Supervisor</label>
-            <input type="text" id="modalAssignee" class="form-control" placeholder="e.g. Vijaybhai (Electrical), Mohenbhai (Plumber)">
+            <label class="form-label fw-semibold" data-i18n="adb_modal_assign_label">Technician / Artisan Name</label>
+            <input type="text" id="modalAssignee" class="form-control" placeholder="e.g. Mohanbhai (Electrician)" data-i18n-placeholder="adb_modal_assign_placeholder">
           </div>
           <div class="mb-3">
-            <label class="form-label fw-semibold">Update Status</label>
-            <select id="modalStatus" class="form-select">
-              <option value="Pending">Pending</option>
-              <option value="Assigned">Assigned to Maintainer</option>
-              <option value="In Progress">In Progress (Work Underway)</option>
-              <option value="Resolved">Resolved (Completed)</option>
-              <option value="Rejected">Rejected</option>
+            <label class="form-label fw-semibold" data-i18n="adb_modal_assign_dept_label">Assign / Reassign Department</label>
+            <select id="modalDepartmentCode" class="form-select">
+              <option value="" data-i18n="complaint_department_placeholder">-- Select Department --</option>
             </select>
+          </div>
+          <div class="mb-3 d-none" id="modalOtherDepartmentWrap">
+            <label class="form-label fw-semibold" data-i18n="complaint_other_department_label">Please specify the department/office</label>
+            <input type="text" id="modalOtherDepartmentInput" class="form-control" data-i18n-placeholder="complaint_other_department_placeholder">
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-semibold" data-i18n="adb_modal_status_label">New Status</label>
+            <select id="modalStatus" class="form-select">
+              <option value="Pending" data-i18n="status_pending">Pending</option>
+              <option value="Assigned" data-i18n="status_assigned">Assigned</option>
+              <option value="In Progress" data-i18n="status_progress">In Progress</option>
+              <option value="Resolved" data-i18n="status_resolved">Resolved</option>
+              <option value="Rejected" data-i18n="status_rejected">Rejected</option>
+            </select>
+          </div>
+          <div class="mb-2">
+            <label class="form-label fw-semibold" data-i18n="adb_modal_remarks_label">Resolution Notes / Remarks</label>
+            <textarea id="modalNote" class="form-control" rows="3" placeholder="Describe actions taken or parts replaced..." data-i18n-placeholder="adb_modal_remarks_placeholder"></textarea>
           </div>
         </div>
         <div class="modal-footer border-0">
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-          <button type="button" class="btn btn-gvp-primary" onclick="saveAdminAction()">Save Changes</button>
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-i18n="btn_cancel">Cancel</button>
+          <button type="button" class="btn btn-gvp-primary" onclick="saveAdminAction()" data-i18n="btn_save_changes">Save Changes</button>
         </div>
       </div>
     </div>
   </div>
 
+  <!-- ADMIN COMPLAINT DETAILS MODAL -->
+  <div class="modal fade" id="adminDetailModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+      <div class="modal-content p-2">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold" id="detailModalTitle">Complaint Details</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body" id="detailModalBody"></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-i18n="btn_close">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DEPARTMENT CREATE / EDIT MODAL -->
+  <div class="modal fade" id="departmentModal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content p-2">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold" id="departmentModalTitle" data-i18n="adb_dept_modal_title">Department Details</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <form id="departmentForm">
+          <div class="modal-body">
+            <div id="departmentModalAlert"></div>
+            <input type="hidden" id="deptEditOriginalCode">
+            <div class="mb-3">
+              <label class="form-label fw-semibold"><span data-i18n="adb_col_dept_code">Code</span> <span class="text-danger">*</span></label>
+              <input type="text" id="deptCodeInput" class="form-control" placeholder="e.g. PHYSICS" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-semibold"><span data-i18n="adb_dept_name_en">Name (English)</span> <span class="text-danger">*</span></label>
+              <input type="text" id="deptNameEnInput" class="form-control" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-semibold"><span data-i18n="adb_dept_name_gu">Name (Gujarati)</span> <span class="text-danger">*</span></label>
+              <input type="text" id="deptNameGuInput" class="form-control" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-semibold"><span data-i18n="adb_dept_name_hi">Name (Hindi)</span> <span class="text-danger">*</span></label>
+              <input type="text" id="deptNameHiInput" class="form-control" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-semibold"><span data-i18n="adb_col_dept_admin">Assigned Administrator</span> <span class="text-danger">*</span></label>
+              <select id="deptAdminSelect" class="form-select" required></select>
+            </div>
+            <div class="row g-2">
+              <div class="col-6">
+                <label class="form-label fw-semibold" data-i18n="adb_dept_order">Display Order</label>
+                <input type="number" id="deptOrderInput" class="form-control" min="1" value="1">
+              </div>
+              <div class="col-6 d-flex align-items-end">
+                <div class="form-check mb-2">
+                  <input class="form-check-input" type="checkbox" id="deptActiveInput" checked>
+                  <label class="form-check-label fw-semibold" for="deptActiveInput" data-i18n="adb_dept_active">Active</label>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-i18n="btn_cancel">Cancel</button>
+            <button type="submit" class="btn btn-gvp-primary" data-i18n="btn_save_changes">Save Changes</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="/static/js/main.js" th:src="@{/js/main.js}"></script>
-  <script src="/static/js/virtual-keyboard.js" th:src="@{/js/virtual-keyboard.js}"></script>
+  <script src="../static/js/translations.js" th:src="@{/js/translations.js}"></script>
+  <script src="../static/js/main.js" th:src="@{/js/main.js}"></script>
+  <script src="../static/js/virtual-keyboard.js" th:src="@{/js/virtual-keyboard.js}"></script>
 </body>
 </html>

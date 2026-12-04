@@ -40,6 +40,9 @@ public class PendingRegistration {
     @Builder.Default
     private Role role = Role.USER;
 
+    @Column(length = 50)
+    private String campusRole;
+
     @Column(length = 100)
     private String department;
 

@@ -11,7 +11,6 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
-import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 
@@ -25,8 +24,16 @@ public class FileStorageService {
             "image/jpeg", "image/jpg", "image/png", "image/gif", "image/webp", "image/bmp"
     );
 
+    private static final Set<String> ALLOWED_IMAGE_EXTS = Set.of(
+            ".jpg", ".jpeg", ".png", ".gif", ".webp", ".bmp"
+    );
+
     private static final Set<String> ALLOWED_VIDEO_TYPES = Set.of(
             "video/mp4", "video/webm", "video/quicktime", "video/x-msvideo", "video/3gpp", "video/x-matroska"
+    );
+
+    private static final Set<String> ALLOWED_VIDEO_EXTS = Set.of(
+            ".mp4", ".webm", ".mov", ".avi", ".3gp", ".mkv"
     );
 
     @Value("${app.upload.dir:uploads}")
@@ -41,12 +48,14 @@ public class FileStorageService {
 
         String contentType = file.getContentType();
         if (contentType == null || !ALLOWED_IMAGE_TYPES.contains(contentType.toLowerCase())) {
-            throw new BadRequestException("Invalid media type: only JPG, PNG and other image formats are allowed for the photo attachment.");
+            throw new BadRequestException("Invalid media type: only JPG, PNG, GIF, WEBP and BMP image formats are allowed.");
         }
         if (file.getSize() > MAX_PHOTO_SIZE) {
             throw new BadRequestException("File too large: complaint photo must not exceed 10 MB.");
         }
-        return storeFile(file, "complaints/photos");
+        String ext = extractAndValidateExtension(file.getOriginalFilename(), ALLOWED_IMAGE_EXTS,
+                "Invalid image file extension.");
+        return storeFile(file, "complaints/photos", ext);
     }
 
     /**
@@ -58,29 +67,22 @@ public class FileStorageService {
 
         String contentType = file.getContentType();
         if (contentType == null || !ALLOWED_VIDEO_TYPES.contains(contentType.toLowerCase())) {
-            throw new BadRequestException("Invalid media type: only MP4, WebM, MOV and other video formats are allowed for the video attachment.");
+            throw new BadRequestException("Invalid media type: only MP4, WebM, MOV, AVI, 3GP and MKV video formats are allowed.");
         }
         if (file.getSize() > MAX_VIDEO_SIZE) {
             throw new BadRequestException("File too large: complaint video must not exceed 50 MB.");
         }
-        return storeFile(file, "complaints/videos");
+        String ext = extractAndValidateExtension(file.getOriginalFilename(), ALLOWED_VIDEO_EXTS,
+                "Invalid video file extension.");
+        return storeFile(file, "complaints/videos", ext);
     }
 
-    private String storeFile(MultipartFile file, String subDir) {
+    private String storeFile(MultipartFile file, String subDir, String validatedExtension) {
         try {
             Path targetDirectory = Paths.get(uploadDir, subDir).toAbsolutePath().normalize();
             Files.createDirectories(targetDirectory);
 
-            String originalName = StringUtils.cleanPath(file.getOriginalFilename() == null ? "" : file.getOriginalFilename());
-            String extension = "";
-            int dotIndex = originalName.lastIndexOf('.');
-            if (dotIndex >= 0 && dotIndex < originalName.length() - 1) {
-                extension = originalName.substring(dotIndex);
-            }
-            // Never trust the original file name: generate a fresh UUID-based name,
-            // which also prevents path traversal since it contains no user input.
-            String generatedName = UUID.randomUUID() + sanitizeExtension(extension);
-
+            String generatedName = UUID.randomUUID() + validatedExtension;
             Path targetPath = targetDirectory.resolve(generatedName).normalize();
             if (!targetPath.getParent().equals(targetDirectory)) {
                 throw new BadRequestException("Invalid file path.");
@@ -93,11 +95,16 @@ public class FileStorageService {
         }
     }
 
-    private String sanitizeExtension(String extension) {
-        if (!StringUtils.hasText(extension)) return "";
-        String cleaned = extension.replaceAll("[^a-zA-Z0-9.]", "");
-        List<String> allowed = List.of(".jpg", ".jpeg", ".png", ".gif", ".webp", ".bmp",
-                ".mp4", ".webm", ".mov", ".avi", ".3gp", ".mkv");
-        return allowed.contains(cleaned.toLowerCase()) ? cleaned.toLowerCase() : "";
+    private String extractAndValidateExtension(String filename, Set<String> allowedExtensions, String errorMessage) {
+        String clean = StringUtils.cleanPath(filename == null ? "" : filename);
+        int dotIndex = clean.lastIndexOf('.');
+        if (dotIndex < 0 || dotIndex >= clean.length() - 1) {
+            throw new BadRequestException(errorMessage);
+        }
+        String ext = clean.substring(dotIndex).replaceAll("[^a-zA-Z0-9.]", "").toLowerCase();
+        if (!allowedExtensions.contains(ext)) {
+            throw new BadRequestException(errorMessage);
+        }
+        return ext;
     }
 }

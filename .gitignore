@@ -1,0 +1,29 @@
+# Local secrets and environment overrides
+.env
+**/.env
+*.local
+
+# Build output and IDE metadata
+target/
+**/target/
+build/
+**/build/
+out/
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+
+# Runtime-generated uploads and logs
+backend/uploads/
+uploads/
+*.log
+
+# Python caches
+__pycache__/
+*.py[cod]
+
+# OS files
+.DS_Store
+Thumbs.db

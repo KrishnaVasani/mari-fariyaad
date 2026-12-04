@@ -15,9 +15,11 @@ public class UserResponse {
     private String mobile;
     private String gender;
     private String role;
+    private String campusRole;
     private String department;
     private String hostel;
     private String address;
+    private boolean enabled;
 
     public static UserResponse fromEntity(User user) {
         return new UserResponse(
@@ -27,9 +29,11 @@ public class UserResponse {
                 user.getMobile(),
                 user.getGender(),
                 user.getRole().name(),
+                user.getCampusRole(),
                 user.getDepartment(),
                 user.getHostel(),
-                user.getAddress()
+                user.getAddress(),
+                user.isEnabled()
         );
     }
 }

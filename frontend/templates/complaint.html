@@ -1,26 +1,34 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="gu" xmlns:th="http://www.thymeleaf.org">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>File a Complaint | Mari-Fariyaad - Gujarat Vidyapith</title>
+  <title data-i18n="complaint_page_title">File Complaint | Mari-Fariyaad - Gujarat Vidyapith</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-  <link href="/static/css/custom.css" rel="stylesheet" th:href="@{/css/custom.css}">
+  <link href="../static/css/custom.css" rel="stylesheet" th:href="@{/css/custom.css}">
+  <script>
+    (function() {
+      var l = "gu";
+      try {
+        l = localStorage.getItem("gvp_lang") || (document.cookie.match(/(?:^|;\s*)gvp_lang=([a-z]{2})/) || [])[1] || "gu";
+      } catch(e){}
+      document.documentElement.lang = l;
+    })();
+  </script>
 </head>
 <body>
 
   <!-- TOP BAR -->
   <div class="gvp-topbar">
     <div class="container d-flex justify-content-between align-items-center">
-      <div><i class="bi bi-geo-alt-fill me-1"></i> Ashram Road, Ahmedabad 380009</div>
+      <div><i class="bi bi-geo-alt-fill me-1"></i> <span data-i18n="topbar_address">Ashram Road, Ahmedabad 380009 | Est. 1920 by Mahatma Gandhi</span></div>
       <div class="d-flex align-items-center gap-3">
         <div class="btn-group btn-group-sm" role="group">
           <button type="button" class="btn btn-outline-light lang-btn" data-lang="gu" onclick="switchLanguage('gu')">ગુજરાતી</button>
           <button type="button" class="btn btn-outline-light lang-btn" data-lang="en" onclick="switchLanguage('en')">EN</button>
           <button type="button" class="btn btn-outline-light lang-btn" data-lang="hi" onclick="switchLanguage('hi')">हिन्दी</button>
         </div>
-        
       </div>
     </div>
   </div>
@@ -31,25 +39,37 @@
       <div class="d-flex align-items-center gap-3">
         <img src="https://www.gujaratvidyapith.org/assets/images/gujarat-vidyapith-logo.png" alt="GVP Logo" class="gvp-logo-img" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/f/f8/Gujarat_Vidyapith_Logo.png';"/>
         <div>
-          <div class="gvp-brand-title">Mari-<span>Fariyaad</span></div>
+          <div class="gvp-brand-title">Mari-<span>Fariyaad</span> (મારી-ફરિયાદ)</div>
           <div class="text-muted small" data-i18n="brand_tagline">One Platform for Every Campus Complaint</div>
         </div>
+      </div>
+      <div class="gvp-motto-quote d-none d-lg-block">
+        "સા વિદ્યા યા વિમુક્તયે"
+        <div class="small text-muted" data-i18n="gvp_motto">— Knowledge is that which liberates</div>
       </div>
     </div>
   </header>
 
   <nav class="navbar navbar-expand-lg bg-body-tertiary border-bottom sticky-top">
     <div class="container">
-      <div class="collapse navbar-collapse">
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNavbar">
         <ul class="navbar-nav me-auto">
-          <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
-          <li class="nav-item"><a class="nav-link" href="/about.html">About</a></li>
-          <li class="nav-item"><a class="nav-link active" href="/complaint.html">File Complaint</a></li>
-          <li class="nav-item"><a class="nav-link" href="/track.html">Track Status</a></li>
-        
-          <li class="nav-item"><a class="nav-link" href="/faq.html">FAQ</a></li>
-          <li class="nav-item"><a class="nav-link" href="/contact.html">Contact</a></li>
+          <li class="nav-item"><a class="nav-link" href="/"><span data-i18n="nav_home">Home</span></a></li>
+          <li class="nav-item"><a class="nav-link" href="/about.html"><span data-i18n="nav_about">About</span></a></li>
+          <li class="nav-item"><a class="nav-link active" href="/complaint.html"><span data-i18n="nav_complaint">File Complaint</span></a></li>
+          <li class="nav-item"><a class="nav-link" href="/track.html"><span data-i18n="nav_track">Track Status</span></a></li>
+          <li class="nav-item"><a class="nav-link" href="/departments.html"><span data-i18n="nav_departments">Departments</span></a></li>
+          <li class="nav-item"><a class="nav-link" href="/hostels.html"><span data-i18n="nav_hostels">Hostels</span></a></li>
+          <li class="nav-item"><a class="nav-link" href="/faq.html"><span data-i18n="nav_faq">FAQ</span></a></li>
+          <li class="nav-item"><a class="nav-link" href="/contact.html"><span data-i18n="nav_contact">Contact</span></a></li>
         </ul>
+        <div class="d-flex gap-2" id="navAuthArea">
+          <a href="/login.html" class="btn btn-outline-primary btn-sm fw-semibold"><i class="bi bi-box-arrow-in-right me-1"></i> <span data-i18n="nav_login">Login</span></a>
+          <a href="/register.html" class="btn btn-gvp-primary btn-sm"><i class="bi bi-person-plus-fill me-1"></i> <span data-i18n="nav_register">Register</span></a>
+        </div>
       </div>
     </div>
   </nav>
@@ -60,172 +80,162 @@
       <div class="col-lg-9">
         <div class="gvp-card p-4 p-md-5">
           <div class="border-bottom pb-3 mb-4">
-            <span class="badge bg-warning text-dark mb-2"><i class="bi bi-pencil-fill me-1"></i> Official Form</span>
-            <h2 class="font-heading fw-bold text-dark mb-1">Register Estate Complaint (ફરિયાદ નોંધાવો)</h2>
-            <p class="text-muted mb-0">Please fill in accurate location and contact details for swift estate technician assignment.</p>
+            <span class="badge bg-warning text-dark mb-2"><i class="bi bi-pencil-fill me-1"></i> <span data-i18n="complaint_badge_official">Official Form</span></span>
+            <h2 class="font-heading fw-bold text-dark mb-1" data-i18n="complaint_heading">Register Estate Complaint (ફરિયાદ નોંધાવો)</h2>
+            <p class="text-muted mb-0" data-i18n="complaint_subtitle">Please fill in accurate location and contact details for swift estate technician assignment.</p>
           </div>
 
           <form id="complaintRegisterForm" class="needs-validation" novalidate>
             <div id="complaintAlert"></div>
             <!-- Personal Info -->
-            <h5 class="fw-bold text-primary mb-3"><i class="bi bi-person-lines-fill me-2"></i> 1. Contact & Identity Information</h5>
+            <h5 class="fw-bold text-primary mb-3"><i class="bi bi-person-lines-fill me-2"></i> <span data-i18n="complaint_sec1_title">1. Contact & Identity Information</span></h5>
             <div class="row g-3 mb-4">
               <div class="col-md-6">
-                <label class="form-label fw-semibold">Full Name <span class="text-danger">*</span></label>
+                <label class="form-label fw-semibold"><span data-i18n="complaint_full_name">Full Name</span> <span class="text-danger">*</span></label>
                 <input type="text" name="fullName" id="complaintFullName" class="form-control" placeholder="e.g. Rajesh Kumar Parmar" readonly required>
               </div>
               <div class="col-md-6">
-                <label class="form-label fw-semibold">Email Address (Mandatory) <span class="text-danger">*</span></label>
+                <label class="form-label fw-semibold"><span data-i18n="complaint_email">Email Address (Mandatory)</span> <span class="text-danger">*</span></label>
                 <input type="email" name="email" id="complaintEmail" class="form-control" placeholder="e.g. rajesh@gujaratvidyapith.org" readonly required>
                 <div class="form-text text-danger" data-i18n="form_email_mandatory_note">Email is required for status notifications.</div>
               </div>
               <div class="col-md-6">
-                <label class="form-label fw-semibold">Mobile Number <span class="text-danger">*</span></label>
+                <label class="form-label fw-semibold"><span data-i18n="complaint_mobile">Mobile Number</span> <span class="text-danger">*</span></label>
                 <input type="tel" name="mobile" id="complaintMobile" class="form-control" placeholder="10-digit mobile number" readonly required pattern="[0-9]{10}">
               </div>
               <div class="col-md-6">
-                <label class="form-label fw-semibold">User Role / Capacity <span class="text-danger">*</span></label>
-                <select name="role" id="complaintRole" class="form-select" disabled required>
-                  <option value="Student">Student (વિદ્યાર્થી)</option>
-                  <option value="Faculty">Faculty / Professor (અધ્યાપક)</option>
-                  <option value="Staff">Staff Member (કર્મચારી)</option>
-                  <option value="Hostel Resident">Hostel Resident (છત્રાલય નિવાસી)</option>
-                  <option value="Research Scholar">Research Scholar (સંશોધક)</option>
-                  <option value="Visitor">Campus Visitor (મુલાકાતી)</option>
-                  <option value="Contract Worker">Contract Worker</option>
-                  <option value="Other">Other Authorized Person</option>
-                </select>
-                <div class="form-text text-muted">Pulled automatically from your logged-in account.</div>
+                <label class="form-label fw-semibold"><span data-i18n="complaint_role">User Role / Capacity</span> <span class="text-danger">*</span></label>
+                <input type="text" name="role" id="complaintRole" class="form-control" readonly required>
+                <div class="form-text text-muted" data-i18n="complaint_role_pulled_note">Pulled automatically from your logged-in account.</div>
               </div>
             </div>
 
             <!-- Complaint Category & Type -->
-            <h5 class="fw-bold text-primary mb-3"><i class="bi bi-tools me-2"></i> 2. Complaint Category & Priority</h5>
+            <h5 class="fw-bold text-primary mb-3"><i class="bi bi-tools me-2"></i> <span data-i18n="complaint_sec2_title">2. Complaint Category & Priority</span></h5>
             <div class="row g-3 mb-4">
               <div class="col-md-8">
-                <label class="form-label fw-semibold">Complaint Type / Category <span class="text-danger">*</span></label>
+                <label class="form-label fw-semibold"><span data-i18n="complaint_type_label">Complaint Type / Category</span> <span class="text-danger">*</span></label>
                 <select name="category" class="form-select" required>
-                  <option value="">-- Select Maintenance Category --</option>
-                  <option value="cat_kadiyakam">1. Kadiya Kam (કડીયા કામ / Masonry)</option>
-                  <option value="cat_sutharikam">2. Suthari Kam (સુથારી કામ / Carpentry)</option>
-                  <option value="cat_udhaikam">3. Udhai Kam (ઉધઈ કામ / Termite Control)</option>
-                  <option value="cat_gatar">4. Gatar (ગટર / Drainage & Sewerage)</option>
-                  <option value="cat_sauchalay">5. Sauchalay Safai (શૌચાલય સફાઈ / Toilet Cleaning)</option>
-                  <option value="cat_pani">6. Pani (પાણી પુરવઠો / Water Supply)</option>
-                  <option value="cat_plumbing">7. Plumbing (પ્લમ્બિંગ કામ)</option>
-                  <option value="cat_electric">8. Electric Work (ઈલેક્ટ્રિક કામ)</option>
-                  <option value="cat_streetlight">9. Street Light (સ્ટ્રીટ લાઈટ)</option>
-                  <option value="cat_roadrepair">10. Road Repair (રોડ રીપેર)</option>
-                  <option value="cat_garden">11. Garden Maintenance (બગીચા નિભાવ)</option>
-                  <option value="cat_cleaning">12. Cleaning (કેમ્પસ સફાઈ)</option>
-                  <option value="cat_waterleakage">13. Water Leakage (પાણી લીકેજ)</option>
-                  <option value="cat_watercooler">14. Water Cooler Issue (વોટર કુલર)</option>
-                  <option value="cat_wifi">15. Internet / WiFi (ઈન્ટરનેટ / વાયફાય)</option>
-                  <option value="cat_classroom">16. Classroom Maintenance (ક્લાસરૂમ મેન્ટેનન્સ)</option>
-                  <option value="cat_lab">17. Laboratory Equipment (લેબોરેટરી ઇક્વિપમેન્ટ)</option>
-                  <option value="cat_computer">18. Computer Issue (કોમ્પ્યુટર હાર્ડવેર)</option>
-                  <option value="cat_furniture">19. Furniture Damage (ફર્નિચર ડેમેજ)</option>
-                  <option value="cat_other">20. Other Maintenance (અન્ય સમસ્યા)</option>
+                  <option value="" data-i18n="complaint_type_select">-- Select Maintenance Category --</option>
+                  <option value="cat_kadiyakam" data-i18n="cat_kadiyakam">1. Kadiya Kam (Masonry Work)</option>
+                  <option value="cat_sutharikam" data-i18n="cat_sutharikam">2. Suthari Kam (Carpentry Work)</option>
+                  <option value="cat_udhaikam" data-i18n="cat_udhaikam">3. Udhai Kam (Pest Control)</option>
+                  <option value="cat_gatar" data-i18n="cat_gatar">4. Gatar Work (Drainage)</option>
+                  <option value="cat_sauchalay" data-i18n="cat_sauchalay">5. Sauchalay Safai (Toilet Cleaning)</option>
+                  <option value="cat_pani" data-i18n="cat_pani">6. Pani & Plumbing</option>
+                  <option value="cat_plumbing" data-i18n="cat_plumbing">7. Plumbing Work</option>
+                  <option value="cat_electric" data-i18n="cat_electric">8. Electric Work</option>
+                  <option value="cat_streetlight" data-i18n="cat_streetlight">9. Street Light Maintenance</option>
+                  <option value="cat_roadrepair" data-i18n="cat_roadrepair">10. Road & Pathway Repair</option>
+                  <option value="cat_garden" data-i18n="cat_garden">11. Garden Maintenance</option>
+                  <option value="cat_cleaning" data-i18n="cat_cleaning">12. Campus Cleaning</option>
+                  <option value="cat_waterleakage" data-i18n="cat_waterleakage">13. Water Leakage</option>
+                  <option value="cat_watercooler" data-i18n="cat_watercooler">14. Water Cooler Issue</option>
+                  <option value="cat_wifi" data-i18n="cat_wifi">15. Internet / WiFi</option>
+                  <option value="cat_classroom" data-i18n="cat_classroom">16. Classroom Maintenance</option>
+                  <option value="cat_lab" data-i18n="cat_lab">17. Laboratory Equipment</option>
+                  <option value="cat_computer" data-i18n="cat_computer">18. Computer / Hardware Issue</option>
+                  <option value="cat_furniture" data-i18n="cat_furniture">19. Furniture Damage</option>
+                  <option value="cat_other" data-i18n="cat_other">20. Other Maintenance Issue</option>
                 </select>
               </div>
-              <div class="col-md-4">
-                <label class="form-label fw-semibold">Priority Level <span class="text-danger">*</span></label>
-                <select name="priority" class="form-select" required>
-                  <option value="Low">Low Priority (Routine)</option>
-                  <option value="Medium" selected>Medium Priority (Standard)</option>
-                  <option value="High">High Priority (Urgent)</option>
-                  <option value="Emergency">Emergency (Immediate Action)</option>
-                </select>
+              <div class="col-md-4 d-flex align-items-end">
+                <div class="form-check p-3 border rounded bg-light w-100">
+                  <input class="form-check-input ms-0 me-2" type="checkbox" name="isEmergency" id="isEmergencyCheckbox" value="true">
+                  <label class="form-check-label fw-semibold text-danger" for="isEmergencyCheckbox">
+                    Is this an Emergency Complaint?
+                  </label>
+                </div>
               </div>
             </div>
 
             <!-- Location Details -->
-            <h5 class="fw-bold text-primary mb-3"><i class="bi bi-geo-alt-fill me-2"></i> 3. Specific Campus Location</h5>
+            <h5 class="fw-bold text-primary mb-3"><i class="bi bi-geo-alt-fill me-2"></i> <span data-i18n="complaint_sec3_title">3. Campus Location Details</span></h5>
             <div class="row g-3 mb-4">
               <div class="col-md-4">
-                <label class="form-label fw-semibold">Location Sector <span class="text-danger">*</span></label>
+                <label class="form-label fw-semibold"><span data-i18n="complaint_loc_type">Location Type</span> <span class="text-danger">*</span></label>
                 <select name="locationType" class="form-select" required>
-                  <option value="University">University Department</option>
-                  <option value="Hostel">Hostel Complex</option>
-                  <option value="Estate Area">Estate / Grounds / Quarters</option>
+                  <option value="Academic Department" data-i18n="complaint_loc_academic">Academic Department / Faculty</option>
+                  <option value="Hostel" data-i18n="complaint_loc_hostel">Hostel / Residence Hall</option>
+                  <option value="Residential Quarter" data-i18n="complaint_loc_residential">Staff / Faculty Residential Quarter</option>
+                  <option value="Administrative" data-i18n="complaint_loc_administrative">Administrative Building / Office</option>
+                  <option value="Common Grounds" data-i18n="complaint_loc_campus_common">Campus Common Area / Grounds / Road</option>
                 </select>
               </div>
               <div class="col-md-4">
-                <label class="form-label fw-semibold">Department (If applicable)</label>
-                <select name="department" class="form-select">
-                  <option value="">-- Select Department --</option>
-                  <option value="Computer Engineering">Computer Engineering</option>
-                  <option value="Civil Engineering">Civil Engineering</option>
-                  <option value="Mechanical Engineering">Mechanical Engineering</option>
-                  <option value="Electrical Engineering">Electrical Engineering</option>
-                  <option value="IT">Information Technology</option>
-                  <option value="MCA">MCA Department</option>
-                  <option value="MBA">MBA Department</option>
-                  <option value="Science">Faculty of Science</option>
-                  <option value="Commerce">Commerce & Management</option>
-                  <option value="Arts">Faculty of Arts</option>
-                  <option value="Central Library">Central Library</option>
-                  <option value="Administration">Administration Block</option>
+                <label class="form-label fw-semibold" data-i18n="complaint_department_label">Department (If applicable)</label>
+                <select name="departmentCode" id="departmentCodeSelect" class="form-select">
+                  <option value="" data-i18n="complaint_department_placeholder">-- Select Department --</option>
                 </select>
               </div>
+              <div class="col-md-4 d-none" id="otherDepartmentWrap">
+                <label class="form-label fw-semibold" data-i18n="complaint_other_department_label">Please specify the department/office</label>
+                <input type="text" name="otherDepartmentDescription" id="otherDepartmentInput" class="form-control"
+                       data-i18n-placeholder="complaint_other_department_placeholder"
+                       placeholder="e.g. Vice Chancellor's Office" data-virtual-keyboard="true">
+              </div>
               <div class="col-md-4">
-                <label class="form-label fw-semibold">Hostel (If applicable)</label>
+                <label class="form-label fw-semibold" data-i18n="register_hostel_label">Associated Hostel</label>
                 <select name="hostel" class="form-select">
-                  <option value="">-- Select Hostel --</option>
-                  <option value="Boys Hostel Block A">Boys Hostel Block A</option>
-                  <option value="Boys Hostel Block B">Boys Hostel Block B</option>
-                  <option value="Girls Hostel">Girls Hostel</option>
-                  <option value="Research Scholar Hostel">Research Scholar Hostel</option>
-                  <option value="Staff Quarters">Staff Quarters</option>
+                  <option value="" data-i18n="register_hostel_select">-- Select Hostel --</option>
+                  <option value="Boys Hostel Block A" data-i18n="hostel_boys_title">Boys Hostel Block A & B</option>
+                  <option value="Girls Hostel" data-i18n="hostel_girls_title">Girls Hostel Complex</option>
+                  <option value="Research Scholar Hostel" data-i18n="hostel_research_title">Research Scholar Hostel</option>
+                  <option value="Staff Quarters" data-i18n="hostel_staff_title">Faculty & Staff Quarters</option>
                 </select>
               </div>
               <div class="col-md-4">
-                <label class="form-label fw-semibold">Building Name / Block <span class="text-danger">*</span></label>
-                <input type="text" name="building" class="form-control" placeholder="e.g. Science Block B" data-virtual-keyboard="true" required>
+                <label class="form-label fw-semibold"><span data-i18n="complaint_building_label">Building Name / Block</span> <span class="text-danger">*</span></label>
+                <input type="text" name="building" class="form-control" placeholder="e.g. Science Block, Boys Hostel A" data-i18n-placeholder="complaint_building_placeholder" data-virtual-keyboard="true" required>
               </div>
               <div class="col-md-4">
-                <label class="form-label fw-semibold">Floor Number</label>
-                <input type="text" name="floor" class="form-control" placeholder="e.g. 1st Floor / Ground" data-virtual-keyboard="true">
+                <label class="form-label fw-semibold" data-i18n="complaint_floor_label">Floor</label>
+                <input type="text" name="floor" class="form-control" placeholder="e.g. Ground Floor, 1st Floor" data-i18n-placeholder="complaint_floor_placeholder" data-virtual-keyboard="true">
               </div>
               <div class="col-md-4">
-                <label class="form-label fw-semibold">Room / Lab / Spot No.</label>
-                <input type="text" name="room" class="form-control" placeholder="e.g. Room 102 / Corridor" data-virtual-keyboard="true">
+                <label class="form-label fw-semibold" data-i18n="complaint_room_label">Room / Lab / Spot No.</label>
+                <input type="text" name="room" class="form-control" placeholder="e.g. Room 204, Chemistry Lab 2" data-i18n-placeholder="complaint_room_placeholder" data-virtual-keyboard="true">
               </div>
             </div>
 
             <!-- Description & Photo Upload -->
-            <h5 class="fw-bold text-primary mb-3"><i class="bi bi-file-earmark-text-fill me-2"></i> 4. Problem Description & Photo Upload</h5>
+            <h5 class="fw-bold text-primary mb-3"><i class="bi bi-file-earmark-text-fill me-2"></i> <span data-i18n="complaint_sec4_title">4. Supporting Media (Optional)</span></h5>
             <div class="mb-3">
-              <label class="form-label fw-semibold">Complaint Subject / Title <span class="text-danger">*</span></label>
-              <input type="text" name="title" class="form-control" placeholder="Short summary of problem (e.g. Water cooler leaking on 1st floor)" data-virtual-keyboard="true" required>
+              <label class="form-label fw-semibold"><span data-i18n="complaint_title_label">Short Title / Problem Summary</span> <span class="text-danger">*</span></label>
+              <input type="text" name="title" class="form-control" placeholder="e.g. Broken water tap on 2nd floor" data-i18n-placeholder="complaint_title_placeholder" data-virtual-keyboard="true" required>
             </div>
             <div class="mb-4">
-              <label class="form-label fw-semibold">Detailed Description <span class="text-danger">*</span></label>
-              <textarea name="description" class="form-control" rows="4" placeholder="Explain the maintenance issue in detail..." data-virtual-keyboard="true" required></textarea>
+              <label class="form-label fw-semibold"><span data-i18n="complaint_desc_label">Detailed Description of Issue</span> <span class="text-danger">*</span></label>
+              <textarea name="description" id="complaintDescription" class="form-control" rows="4" placeholder="Explain the maintenance issue in detail (minimum 50 words)..." data-i18n-placeholder="complaint_desc_placeholder" data-virtual-keyboard="true" required></textarea>
+              <div class="form-text text-muted" id="descriptionWordCount">0 / 50 words minimum</div>
             </div>
 
             <div class="mb-4">
-              <label class="form-label fw-semibold">Attach Supporting Photo (Optional)</label>
-              <div class="upload-zone" onclick="document.getElementById('photoInput').click()">
+              <label class="form-label fw-semibold" data-i18n="complaint_photo_label">Attach Photo of Damage / Defect</label>
+              <div class="upload-zone" id="photoUploadZone" onclick="document.getElementById('photoInput').click()">
                 <i class="bi bi-cloud-arrow-up-fill fs-1 text-secondary mb-2 d-block"></i>
-                <span class="fw-bold text-dark">Click or Drag & Drop Photo Here</span>
-                <div class="small text-muted">Supports JPG, PNG up to 10MB</div>
-                <input type="file" id="photoInput" class="d-none" accept="image/*">
+                <span class="fw-bold text-dark" data-i18n="complaint_photo_drop">Click or Drag & Drop Photo Here</span>
+                <div class="small text-muted" data-i18n="complaint_photo_help">Max 10MB (JPG, PNG). Helps maintainers bring the right tools.</div>
+                <div class="small fw-semibold text-primary mt-2 d-none" id="photoFileName"></div>
+                <input type="file" id="photoInput" class="d-none" accept="image/jpeg,image/png,image/gif,image/webp,image/bmp">
               </div>
+              <button type="button" id="clearPhotoBtn" class="btn btn-sm btn-outline-danger mt-2 d-none" onclick="clearMediaInput('photo')"><i class="bi bi-x-circle me-1"></i> <span data-i18n="btn_remove_file">Remove File</span></button>
             </div>
 
             <div class="mb-4">
-              <label class="form-label fw-semibold">Attach Supporting Video (Optional)</label>
-              <div class="upload-zone" onclick="document.getElementById('videoInput').click()">
+              <label class="form-label fw-semibold" data-i18n="complaint_video_label">Attach Short Video (Optional)</label>
+              <div class="upload-zone" id="videoUploadZone" onclick="document.getElementById('videoInput').click()">
                 <i class="bi bi-camera-video-fill fs-1 text-secondary mb-2 d-block"></i>
-                <span class="fw-bold text-dark">Click or Drag & Drop Video Here</span>
-                <div class="small text-muted">Supports MP4, WebM, MOV up to 50MB</div>
-                <input type="file" id="videoInput" class="d-none" accept="video/*">
+                <span class="fw-bold text-dark" data-i18n="complaint_video_drop">Click or Drag & Drop Video Here</span>
+                <div class="small text-muted" data-i18n="complaint_video_help">Max 50MB (MP4, WEBM). Useful for active water leakages or buzzing sounds.</div>
+                <div class="small fw-semibold text-primary mt-2 d-none" id="videoFileName"></div>
+                <input type="file" id="videoInput" class="d-none" accept="video/mp4,video/webm,video/quicktime,video/x-msvideo,video/3gpp,video/x-matroska">
               </div>
+              <button type="button" id="clearVideoBtn" class="btn btn-sm btn-outline-danger mt-2 d-none" onclick="clearMediaInput('video')"><i class="bi bi-x-circle me-1"></i> <span data-i18n="btn_remove_file">Remove File</span></button>
             </div>
 
             <div class="d-grid gap-2 col-md-6 mx-auto">
-              <button type="submit" class="btn btn-gvp-primary btn-lg"><i class="bi bi-send-fill me-2"></i> Submit Complaint Ticket</button>
+              <button type="submit" class="btn btn-gvp-primary btn-lg"><i class="bi bi-send-fill me-2"></i> <span data-i18n="btn_submit_complaint">Submit Complaint</span></button>
             </div>
           </form>
         </div>
@@ -233,21 +243,20 @@
     </div>
   </div>
 
-  <!-- SUCCESS MODAL -->
-  <div class="modal fade" id="complaintSuccessModal" tabindex="-1">
+  <!-- COMPLAINT SUBMITTED SUCCESS MODAL -->
+  <div class="modal fade" id="complaintSuccessModal" tabindex="-1" data-bs-backdrop="static">
     <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content text-center p-4">
-        <div class="text-success display-1 mb-3"><i class="bi bi-check-circle-fill"></i></div>
-        <h4 class="fw-bold text-dark">Complaint Ticket Created!</h4>
-        <p class="text-muted mb-3">Your complaint has been successfully registered with Gujarat Vidyapith Estate Cell.</p>
-        <div class="p-3 bg-light border rounded mb-3">
-          <small class="text-muted d-block">YOUR COMPLAINT TICKET ID</small>
-          <strong id="newComplaintIdDisplay" class="fs-3 text-primary">GVP-2026-101</strong>
-        </div>
-        <p class="small text-muted">A confirmation email has been logged. You can track status anytime.</p>
-        <div class="d-flex justify-content-center gap-2">
-          <a href="/track.html" class="btn btn-gvp-primary"><i class="bi bi-crosshair me-1"></i> Track Complaint</a>
-          <a href="/" class="btn btn-outline-secondary">Return Home</a>
+      <div class="modal-content p-3 text-center">
+        <div class="modal-body py-4">
+          <div class="fs-1 text-success mb-2"><i class="bi bi-check-circle-fill"></i></div>
+          <h4 class="fw-bold text-dark mb-2" data-i18n="complaint_success_title">Complaint Submitted Successfully!</h4>
+          <p class="text-muted small mb-2" data-i18n="msg_complaint_submitted">Complaint submitted successfully! Your Ticket ID is:</p>
+          <div class="badge bg-primary fs-5 px-3 py-2 mb-4" id="newComplaintIdDisplay">GVP-2026-000000</div>
+          <div class="d-flex justify-content-center gap-2 flex-wrap">
+            <a href="/track.html" id="trackNewComplaintLink" class="btn btn-gvp-primary"><i class="bi bi-search me-1"></i> <span data-i18n="hero_btn_track">Track Complaint</span></a>
+            <a href="/dashboard.html" class="btn btn-outline-primary"><i class="bi bi-speedometer2 me-1"></i> <span data-i18n="nav_user_db">User Dashboard</span></a>
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal" data-i18n="btn_close">Close</button>
+          </div>
         </div>
       </div>
     </div>
@@ -255,13 +264,14 @@
 
   <!-- FOOTER -->
   <footer>
-    <div class="container text-center small text-light-50">
-      © 2026 Gujarat Vidyapith. Mari-Fariyaad Portal.
+    <div class="container text-center small text-light-50" data-i18n="footer_rights">
+      © 2026 Gujarat Vidyapith. All Rights Reserved. Mari-Fariyaad Estate Portal.
     </div>
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="/static/js/main.js" th:src="@{/js/main.js}"></script>
-  <script src="/static/js/virtual-keyboard.js" th:src="@{/js/virtual-keyboard.js}"></script>
+  <script src="../static/js/translations.js" th:src="@{/js/translations.js}"></script>
+  <script src="../static/js/main.js" th:src="@{/js/main.js}"></script>
+  <script src="../static/js/virtual-keyboard.js" th:src="@{/js/virtual-keyboard.js}"></script>
 </body>
 </html>

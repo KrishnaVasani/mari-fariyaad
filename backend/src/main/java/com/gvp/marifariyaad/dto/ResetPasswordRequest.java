@@ -1,7 +1,7 @@
 package com.gvp.marifariyaad.dto;
 
-import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 import lombok.Data;
 
@@ -9,7 +9,10 @@ import lombok.Data;
 public class ResetPasswordRequest {
 
     @NotBlank(message = "Email is required")
-    @Email(message = "Please provide a valid email address")
+    @Pattern(
+        regexp = "(?i)^[A-Za-z0-9._%+\\-]+@gujaratvidyapith\\.org$",
+        message = "Please use your official Gujarat Vidyapith email address ending with @gujaratvidyapith.org."
+    )
     private String email;
 
     @NotBlank(message = "OTP is required")

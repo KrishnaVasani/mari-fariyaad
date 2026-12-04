@@ -40,6 +40,10 @@ public class User {
     @Builder.Default
     private Role role = Role.USER;
 
+    @Column(length = 50)
+    @Builder.Default
+    private String campusRole = "Student";
+
     @Column(length = 100)
     private String department;
 

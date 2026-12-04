@@ -1,12 +1,21 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="gu" xmlns:th="http://www.thymeleaf.org">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>User Registration | Mari-Fariyaad - Gujarat Vidyapith</title>
+  <title data-i18n="register_page_title">User Registration | Mari-Fariyaad - Gujarat Vidyapith</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-  <link href="/static/css/custom.css" rel="stylesheet" th:href="@{/css/custom.css}">
+  <link href="../static/css/custom.css" rel="stylesheet" th:href="@{/css/custom.css}">
+  <script>
+    (function() {
+      var l = "gu";
+      try {
+        l = localStorage.getItem("gvp_lang") || (document.cookie.match(/(?:^|;\s*)gvp_lang=([a-z]{2})/) || [])[1] || "gu";
+      } catch(e){}
+      document.documentElement.lang = l;
+    })();
+  </script>
 </head>
 <body class="bg-body-tertiary">
 
@@ -23,103 +32,93 @@
       <div class="col-lg-8">
         <div class="text-center mb-4">
           <a href="/"><img src="https://www.gujaratvidyapith.org/assets/images/gujarat-vidyapith-logo.png" alt="GVP Logo" style="height: 60px;" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/f/f8/Gujarat_Vidyapith_Logo.png';"/></a>
-          <h3 class="font-heading fw-bold mt-2 text-dark">User Registration</h3>
-          <p class="text-muted small">Register as Student, Faculty, Staff, or Hostel Resident to manage complaints</p>
+          <h3 class="font-heading fw-bold mt-2 text-dark" data-i18n="register_heading">User Registration</h3>
+          <p class="text-muted small" data-i18n="register_subtitle">Register as Student, Faculty, Staff, or Hostel Resident to manage complaints</p>
         </div>
 
         <div class="gvp-card p-4 p-md-5">
           <div id="registerAlert"></div>
           <form id="registerForm">
             
-            <h5 class="fw-bold text-primary mb-3"><i class="bi bi-person-bounding-box me-2"></i> Account Details</h5>
+            <h5 class="fw-bold text-primary mb-3"><i class="bi bi-person-bounding-box me-2"></i> <span data-i18n="register_sec_account">Account Details</span></h5>
             <div class="row g-3 mb-4">
               <div class="col-md-6">
-                <label class="form-label fw-semibold">Full Name <span class="text-danger">*</span></label>
-                <input type="text" name="fullName" class="form-control" placeholder="e.g. Ramesh Chandra Patel" data-virtual-keyboard="true" required>
+                <label class="form-label fw-semibold"><span data-i18n="complaint_full_name">Full Name</span> <span class="text-danger">*</span></label>
+                <input type="text" name="fullName" class="form-control" placeholder="e.g. Ramesh Chandra Patel" data-i18n-placeholder="register_name_placeholder" data-virtual-keyboard="true" required>
               </div>
               <div class="col-md-6">
-                <label class="form-label fw-semibold">Email Address (Mandatory) <span class="text-danger">*</span></label>
-                <input type="email" name="email" class="form-control" placeholder="e.g. ramesh@gujaratvidyapith.org" required>
+                <label class="form-label fw-semibold"><span data-i18n="complaint_email">Email Address (Mandatory)</span> <span class="text-danger">*</span></label>
+                <input type="email" name="email" class="form-control" placeholder="e.g. 250160450054.gvp@gujaratvidyapith.org" required>
+                <div class="form-text text-muted">Official Gujarat Vidyapith email required (e.g. 250160450054.gvp@gujaratvidyapith.org).</div>
               </div>
               <div class="col-md-6">
-                <label class="form-label fw-semibold">Mobile Number <span class="text-danger">*</span></label>
-                <input type="tel" name="mobile" class="form-control" placeholder="10-digit mobile number" required pattern="[0-9]{10}">
+                <label class="form-label fw-semibold"><span data-i18n="complaint_mobile">Mobile Number</span> <span class="text-danger">*</span></label>
+                <input type="tel" name="mobile" class="form-control" placeholder="10-digit mobile number" data-i18n-placeholder="register_mobile_placeholder" required pattern="[0-9]{10}">
               </div>
               <div class="col-md-6">
-                <label class="form-label fw-semibold">Gender <span class="text-danger">*</span></label>
+                <label class="form-label fw-semibold"><span data-i18n="register_gender_label">Gender</span> <span class="text-danger">*</span></label>
                 <select name="gender" class="form-select" required>
-                  <option value="Male">Male</option>
-                  <option value="Female">Female</option>
-                  <option value="Other">Other</option>
+                  <option value="Male" data-i18n="gender_male">Male</option>
+                  <option value="Female" data-i18n="gender_female">Female</option>
+                  <option value="Other" data-i18n="gender_other">Other</option>
                 </select>
               </div>
               <div class="col-md-6">
-                <label class="form-label fw-semibold">Password <span class="text-danger">*</span></label>
-                <input type="password" name="password" class="form-control" placeholder="Minimum 6 characters" required minlength="6">
+                <label class="form-label fw-semibold"><span data-i18n="label_password">Password</span> <span class="text-danger">*</span></label>
+                <input type="password" name="password" class="form-control" placeholder="Minimum 6 characters" data-i18n-placeholder="register_password_placeholder" required minlength="6">
               </div>
               <div class="col-md-6">
-                <label class="form-label fw-semibold">Confirm Password <span class="text-danger">*</span></label>
-                <input type="password" name="confirmPassword" class="form-control" placeholder="Re-enter password" required minlength="6">
+                <label class="form-label fw-semibold"><span data-i18n="label_confirm_password">Confirm Password</span> <span class="text-danger">*</span></label>
+                <input type="password" name="confirmPassword" class="form-control" placeholder="Re-enter password" data-i18n-placeholder="register_confirm_password_placeholder" required minlength="6">
               </div>
             </div>
 
-            <h5 class="fw-bold text-primary mb-3"><i class="bi bi-building me-2"></i> Campus Association</h5>
+            <h5 class="fw-bold text-primary mb-3"><i class="bi bi-building me-2"></i> <span data-i18n="register_sec_campus">Campus Association</span></h5>
             <div class="row g-3 mb-4">
               <div class="col-md-4">
-                <label class="form-label fw-semibold">Role / Capacity <span class="text-danger">*</span></label>
+                <label class="form-label fw-semibold"><span data-i18n="register_role_label">Role / Capacity</span> <span class="text-danger">*</span></label>
                 <select name="role" class="form-select" required>
-                  <option value="Student">Student (વિદ્યાર્થી)</option>
-                  <option value="Faculty">Faculty / Professor (અધ્યાપક)</option>
-                  <option value="Staff">Staff Member (કર્મચારી)</option>
-                  <option value="Hosteller">Hostel Resident (છત્રાલય નિવાસી)</option>
-                  <option value="Research Scholar">Research Scholar</option>
-                  <option value="Visitor">Visitor</option>
-                  <option value="Other">Other Authorized Person</option>
+                  <option value="Student" data-i18n="role_student">Student</option>
+                  <option value="Faculty" data-i18n="role_faculty">Faculty</option>
+                  <option value="Staff" data-i18n="role_staff">Staff Member</option>
+                  <option value="Hostel Resident" data-i18n="role_hosteller">Hostel Resident</option>
+                  <option value="Research Scholar" data-i18n="role_researcher">Research Scholar</option>
+                  <option value="Visitor" data-i18n="role_visitor">Campus Visitor</option>
+                  <option value="Authorized Person" data-i18n="role_other">Authorized Person</option>
                 </select>
               </div>
               <div class="col-md-4">
-                <label class="form-label fw-semibold">Associated Department</label>
-                <select name="department" class="form-select">
-                  <option value="">-- Select Department --</option>
-                  <option value="Computer Engineering">Computer Engineering</option>
-                  <option value="Civil Engineering">Civil Engineering</option>
-                  <option value="Mechanical Engineering">Mechanical Engineering</option>
-                  <option value="Electrical Engineering">Electrical Engineering</option>
-                  <option value="IT">Information Technology</option>
-                  <option value="MCA">MCA Department</option>
-                  <option value="Science">Faculty of Science</option>
-                  <option value="Commerce">Commerce & Management</option>
-                  <option value="Arts">Faculty of Arts</option>
-                  <option value="Library">Library</option>
-                  <option value="Administration">Administration</option>
+                <label class="form-label fw-semibold" data-i18n="register_dept_label">Associated Department</label>
+                <select name="department" id="registerDepartmentSelect" class="form-select">
+                  <option value="" data-i18n="register_dept_select">-- Select Department --</option>
                 </select>
               </div>
               <div class="col-md-4">
-                <label class="form-label fw-semibold">Associated Hostel</label>
+                <label class="form-label fw-semibold" data-i18n="register_hostel_label">Associated Hostel</label>
                 <select name="hostel" class="form-select">
-                  <option value="">-- Select Hostel --</option>
-                  <option value="Boys Hostel Block A">Boys Hostel Block A</option>
-                  <option value="Boys Hostel Block B">Boys Hostel Block B</option>
-                  <option value="Girls Hostel">Girls Hostel</option>
-                  <option value="Research Scholar Hostel">Research Scholar Hostel</option>
+                  <option value="" data-i18n="register_hostel_select">-- Select Hostel --</option>
+                  <option value="Boys Hostel Block A" data-i18n="hostel_boys_title">Boys Hostel Block A & B</option>
+                  <option value="Girls Hostel" data-i18n="hostel_girls_title">Girls Hostel Complex</option>
+                  <option value="Research Scholar Hostel" data-i18n="hostel_research_title">Research Scholar Hostel</option>
+                  <option value="Staff Quarters" data-i18n="hostel_staff_title">Faculty & Staff Quarters</option>
                 </select>
               </div>
               <div class="col-12">
-                <label class="form-label fw-semibold">Residential / Office Address on Campus</label>
-                <textarea name="address" class="form-control" rows="2" placeholder="e.g. Room 12, Boys Hostel A / Staff Quarter Q-4" data-virtual-keyboard="true"></textarea>
+                <label class="form-label fw-semibold" data-i18n="register_address_label">Campus Residential Address / Room</label>
+                <textarea name="address" class="form-control" rows="2" placeholder="e.g. Room 102, Boys Hostel / Staff Quarter B-12" data-i18n-placeholder="register_address_placeholder" data-virtual-keyboard="true"></textarea>
               </div>
             </div>
 
-            <button type="submit" class="btn btn-gvp-primary btn-lg w-100 mb-3"><i class="bi bi-person-check-fill me-1"></i> Create Account</button>
+            <button type="submit" class="btn btn-gvp-primary btn-lg w-100 mb-3"><i class="bi bi-person-check-fill me-1"></i> <span data-i18n="register_btn_submit">Create Account & Verify OTP</span></button>
           </form>
 
           <div class="text-center border-top pt-3 small text-muted">
-            Already registered? <a href="/login.html" class="fw-bold text-primary">Login Here</a>
+            <span data-i18n="register_have_account">Already have an account?</span> <a href="/login.html" class="fw-bold text-primary" data-i18n="register_login_here">Login Here</a>
           </div>
         </div>
 
         <div class="text-center mt-3">
-          <a href="/" class="text-secondary small text-decoration-none"><i class="bi bi-arrow-left"></i> Back to Home Page</a>
+          <a href="/" class="text-secondary small text-decoration-none"><i class="bi bi-arrow-left"></i> <span data-i18n="btn_back_home">Back to Home Page</span></a>
         </div>
       </div>
     </div>
@@ -130,17 +129,18 @@
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content p-3">
         <div class="modal-header border-0">
-          <h5 class="modal-title fw-bold"><i class="bi bi-shield-lock-fill text-primary me-2"></i> Verify Your Email</h5>
+          <h5 class="modal-title fw-bold"><i class="bi bi-shield-lock-fill text-primary me-2"></i> <span data-i18n="otp_verify_title">Verify Your Email OTP</span></h5>
         </div>
         <div class="modal-body">
           <div id="registerOtpAlert"></div>
-          <p class="text-muted small">We've sent a 6-digit OTP to <strong id="otpEmailLabel"></strong>. It is valid for 10 minutes.</p>
+          <p class="text-muted small"><span data-i18n="otp_verify_sub">We have sent a 6-digit OTP to your email. Enter it below to activate your account.</span> <strong id="otpEmailLabel"></strong></p>
           <form id="registerOtpForm">
             <div class="mb-3">
-              <label class="form-label fw-semibold">Enter OTP <span class="text-danger">*</span></label>
-              <input type="text" name="otp" class="form-control form-control-lg text-center" maxlength="6" pattern="[0-9]{6}" placeholder="••••••" required autocomplete="one-time-code">
+              <label class="form-label fw-semibold"><span data-i18n="otp_input_label">Enter 6-Digit OTP</span> <span class="text-danger">*</span></label>
+              <input type="text" name="otp" class="form-control form-control-lg text-center" maxlength="6" pattern="[0-9]{6}" placeholder="••••••" data-i18n-placeholder="otp_input_placeholder" required autocomplete="one-time-code">
             </div>
-            <button type="submit" class="btn btn-gvp-primary w-100"><i class="bi bi-check2-circle me-1"></i> Verify & Create Account</button>
+            <button type="submit" class="btn btn-gvp-primary w-100 mb-2"><i class="bi bi-check2-circle me-1"></i> <span data-i18n="otp_btn_verify">Verify OTP & Complete Registration</span></button>
+            <button type="button" id="resendRegisterOtpBtn" class="btn btn-outline-secondary btn-sm w-100"><i class="bi bi-arrow-clockwise me-1"></i> <span data-i18n="btn_resend_otp">Resend OTP</span></button>
           </form>
         </div>
       </div>
@@ -148,7 +148,8 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="/static/js/main.js" th:src="@{/js/main.js}"></script>
-  <script src="/static/js/virtual-keyboard.js" th:src="@{/js/virtual-keyboard.js}"></script>
+  <script src="../static/js/translations.js" th:src="@{/js/translations.js}"></script>
+  <script src="../static/js/main.js" th:src="@{/js/main.js}"></script>
+  <script src="../static/js/virtual-keyboard.js" th:src="@{/js/virtual-keyboard.js}"></script>
 </body>
 </html>

@@ -575,6 +575,7 @@ footer a:hover {
 @media (max-width: 768px) {
   .gvp-brand-title { font-size: 1.1rem; }
   .gvp-motto-quote { display: none; }
+  .admin-sidebar { min-height: auto; border-right: none; border-bottom: 1px solid var(--gvp-border); }
   .timeline-stepper { flex-direction: column; gap: 1rem; align-items: flex-start; }
   .timeline-stepper::before { display: none; }
   .timeline-step { display: flex; align-items: center; gap: 12px; }

@@ -1,26 +1,34 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="gu" xmlns:th="http://www.thymeleaf.org">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>About Us | Mari-Fariyaad - Gujarat Vidyapith</title>
+  <title data-i18n="about_page_title">About Us | Mari-Fariyaad - Gujarat Vidyapith</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-  <link href="/static/css/custom.css" rel="stylesheet" th:href="@{/css/custom.css}">
+  <link href="../static/css/custom.css" rel="stylesheet" th:href="@{/css/custom.css}">
+  <script>
+    (function() {
+      var l = "gu";
+      try {
+        l = localStorage.getItem("gvp_lang") || (document.cookie.match(/(?:^|;\s*)gvp_lang=([a-z]{2})/) || [])[1] || "gu";
+      } catch(e){}
+      document.documentElement.lang = l;
+    })();
+  </script>
 </head>
 <body>
 
   <!-- TOP BAR -->
   <div class="gvp-topbar">
     <div class="container d-flex justify-content-between align-items-center">
-      <div><i class="bi bi-geo-alt-fill me-1"></i> Ashram Road, Ahmedabad 380009</div>
+      <div><i class="bi bi-geo-alt-fill me-1"></i> <span data-i18n="topbar_address">Ashram Road, Ahmedabad 380009 | Est. 1920 by Mahatma Gandhi</span></div>
       <div class="d-flex align-items-center gap-3">
         <div class="btn-group btn-group-sm" role="group">
           <button type="button" class="btn btn-outline-light lang-btn" data-lang="gu" onclick="switchLanguage('gu')">ગુજરાતી</button>
           <button type="button" class="btn btn-outline-light lang-btn" data-lang="en" onclick="switchLanguage('en')">EN</button>
           <button type="button" class="btn btn-outline-light lang-btn" data-lang="hi" onclick="switchLanguage('hi')">हिन्दी</button>
         </div>
-        <button id="themeToggleBtn" class="theme-toggle-btn"><i class="bi bi-moon-stars-fill"></i></button>
       </div>
     </div>
   </div>
@@ -31,9 +39,13 @@
       <div class="d-flex align-items-center gap-3">
         <img src="https://www.gujaratvidyapith.org/assets/images/gujarat-vidyapith-logo.png" alt="GVP Logo" class="gvp-logo-img" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/f/f8/Gujarat_Vidyapith_Logo.png';"/>
         <div>
-          <div class="gvp-brand-title">Mari-<span>Fariyaad</span></div>
+          <div class="gvp-brand-title">Mari-<span>Fariyaad</span> (મારી-ફરિયાદ)</div>
           <div class="text-muted small" data-i18n="brand_tagline">One Platform for Every Campus Complaint</div>
         </div>
+      </div>
+      <div class="gvp-motto-quote d-none d-lg-block">
+        "સા વિદ્યા યા વિમુક્તયે"
+        <div class="small text-muted" data-i18n="gvp_motto">— Knowledge is that which liberates</div>
       </div>
     </div>
   </header>
@@ -41,15 +53,24 @@
   <!-- NAVBAR -->
   <nav class="navbar navbar-expand-lg bg-body-tertiary border-bottom sticky-top">
     <div class="container">
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+        <span class="navbar-toggler-icon"></span>
+      </button>
       <div class="collapse navbar-collapse" id="mainNavbar">
         <ul class="navbar-nav me-auto">
-          <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
-          <li class="nav-item"><a class="nav-link active" href="/about.html">About</a></li>
-          <li class="nav-item"><a class="nav-link" href="/complaint.html">File Complaint</a></li>
-          <li class="nav-item"><a class="nav-link" href="/track.html">Track Status</a></li>
-          <li class="nav-item"><a class="nav-link" href="/faq.html">FAQ</a></li>
-          <li class="nav-item"><a class="nav-link" href="/contact.html">Contact</a></li>
+          <li class="nav-item"><a class="nav-link" href="/" th:href="@{/}"><span data-i18n="nav_home">Home</span></a></li>
+          <li class="nav-item"><a class="nav-link active" href="/about.html" th:href="@{/about.html}"><span data-i18n="nav_about">About</span></a></li>
+          <li class="nav-item"><a class="nav-link" href="/complaint.html" th:href="@{/complaint.html}"><span data-i18n="nav_complaint">File Complaint</span></a></li>
+          <li class="nav-item"><a class="nav-link" href="/track.html" th:href="@{/track.html}"><span data-i18n="nav_track">Track Status</span></a></li>
+          <li class="nav-item"><a class="nav-link" href="/departments.html" th:href="@{/departments.html}"><span data-i18n="nav_departments">Departments</span></a></li>
+          <li class="nav-item"><a class="nav-link" href="/hostels.html" th:href="@{/hostels.html}"><span data-i18n="nav_hostels">Hostels</span></a></li>
+          <li class="nav-item"><a class="nav-link" href="/faq.html" th:href="@{/faq.html}"><span data-i18n="nav_faq">FAQ</span></a></li>
+          <li class="nav-item"><a class="nav-link" href="/contact.html" th:href="@{/contact.html}"><span data-i18n="nav_contact">Contact</span></a></li>
         </ul>
+        <div class="d-flex gap-2" id="navAuthArea">
+          <a href="/login.html" th:href="@{/login.html}" class="btn btn-outline-primary btn-sm fw-semibold"><i class="bi bi-box-arrow-in-right me-1"></i> <span data-i18n="nav_login">Login</span></a>
+          <a href="/register.html" th:href="@{/register.html}" class="btn btn-gvp-primary btn-sm"><i class="bi bi-person-plus-fill me-1"></i> <span data-i18n="nav_register">Register</span></a>
+        </div>
       </div>
     </div>
   </nav>
@@ -58,23 +79,23 @@
   <div class="container py-5">
     <div class="row g-4 align-items-center mb-5">
       <div class="col-lg-6">
-        <span class="gvp-hero-badge mb-2">Established 1920 by Mahatma Gandhi</span>
-        <h2 class="font-heading fw-bold text-dark mb-3">About Mari-Fariyaad Estate Portal</h2>
-        <p class="text-secondary leading-relaxed">
-          <strong>Mari-Fariyaad</strong> (મારી-ફરિયાદ) is the centralized digital complaint resolution and estate maintenance portal for Gujarat Vidyapith. The portal streamlines infrastructure maintenance across all University Departments, Hostels, Estate Areas, and Campus Facilities.
+        <span class="gvp-hero-badge mb-2" data-i18n="about_hero_badge">Established 1920 by Mahatma Gandhi</span>
+        <h2 class="font-heading fw-bold text-dark mb-3" data-i18n="about_heading">About Mari-Fariyaad Estate Portal</h2>
+        <p class="text-secondary leading-relaxed" data-i18n="about_p1">
+          Mari-Fariyaad (મારી-ફરિયાદ) is the centralized digital complaint resolution and estate maintenance portal for Gujarat Vidyapith. The portal streamlines infrastructure maintenance across all University Departments, Hostels, Estate Areas, and Campus Facilities.
         </p>
-        <p class="text-secondary">
+        <p class="text-secondary" data-i18n="about_p2">
           Whether you are a student, faculty member, administrative staff, hostel resident, or campus visitor, Mari-Fariyaad provides a transparent, accountable, and time-bound platform to report civil, electrical, sanitation, plumbing, and IT maintenance issues.
         </p>
       </div>
       <div class="col-lg-6">
         <div class="gvp-card p-4">
-          <h5 class="fw-bold text-dark mb-3 border-bottom pb-2"><i class="bi bi-eye-fill text-warning me-2"></i> Our Core Objectives</h5>
+          <h5 class="fw-bold text-dark mb-3 border-bottom pb-2"><i class="bi bi-eye-fill text-warning me-2"></i> <span data-i18n="about_objectives_title">Our Core Objectives</span></h5>
           <ul class="list-group list-group-flush small">
-            <li class="list-group-item bg-transparent"><i class="bi bi-check-circle-fill text-success me-2"></i> <strong>100% Digital Tracking:</strong> Real-time status updates from ticket generation to final resolution.</li>
-            <li class="list-group-item bg-transparent"><i class="bi bi-check-circle-fill text-success me-2"></i> <strong>Accountability & Speed:</strong> SLA-driven task allocation to authorized estate technicians.</li>
-            <li class="list-group-item bg-transparent"><i class="bi bi-check-circle-fill text-success me-2"></i> <strong>Multi-Language Accessibility:</strong> Native support for Gujarati, English, and Hindi.</li>
-            <li class="list-group-item bg-transparent"><i class="bi bi-check-circle-fill text-success me-2"></i> <strong>Campus-Wide Scope:</strong> Dedicated coverage for Hostels, Departments, and Estate Maintenance.</li>
+            <li class="list-group-item bg-transparent"><i class="bi bi-check-circle-fill text-success me-2"></i> <strong data-i18n="about_obj_1_title">100% Digital Tracking:</strong> <span data-i18n="about_obj_1_desc">Real-time status updates from ticket generation to final resolution.</span></li>
+            <li class="list-group-item bg-transparent"><i class="bi bi-check-circle-fill text-success me-2"></i> <strong data-i18n="about_obj_2_title">Accountability &amp; Speed:</strong> <span data-i18n="about_obj_2_desc">SLA-driven task allocation to authorized estate technicians.</span></li>
+            <li class="list-group-item bg-transparent"><i class="bi bi-check-circle-fill text-success me-2"></i> <strong data-i18n="about_obj_3_title">Multi-Language Accessibility:</strong> <span data-i18n="about_obj_3_desc">Native support for Gujarati, English, and Hindi across all pages.</span></li>
+            <li class="list-group-item bg-transparent"><i class="bi bi-check-circle-fill text-success me-2"></i> <strong data-i18n="about_obj_4_title">Campus-Wide Scope:</strong> <span data-i18n="about_obj_4_desc">Dedicated coverage for Hostels, Departments, and Estate Maintenance.</span></li>
           </ul>
         </div>
       </div>
@@ -82,34 +103,34 @@
 
     <!-- PROCESS FLOW -->
     <div class="my-5">
-      <h3 class="font-heading fw-bold text-center mb-4">Complaint Resolution Lifecycle</h3>
+      <h3 class="font-heading fw-bold text-center mb-4" data-i18n="about_lifecycle_title">Complaint Resolution Lifecycle</h3>
       <div class="row g-3">
         <div class="col-md-3">
           <div class="gvp-card p-3 text-center h-100">
             <div class="display-6 text-primary mb-2">1</div>
-            <h6 class="fw-bold">1. Registration</h6>
-            <small class="text-muted">User files a complaint with mandatory Email and location details.</small>
+            <h6 class="fw-bold" data-i18n="about_step1_title">1. Registration</h6>
+            <small class="text-muted" data-i18n="about_step1_desc">User files a complaint with mandatory Email and location details.</small>
           </div>
         </div>
         <div class="col-md-3">
           <div class="gvp-card p-3 text-center h-100">
             <div class="display-6 text-warning mb-2">2</div>
-            <h6 class="fw-bold">2. Triage & Allocation</h6>
-            <small class="text-muted">Estate Admin reviews ticket and assigns a designated electrician, plumber, or artisan.</small>
+            <h6 class="fw-bold" data-i18n="about_step2_title">2. Triage &amp; Allocation</h6>
+            <small class="text-muted" data-i18n="about_step2_desc">Estate Admin reviews ticket and assigns a designated electrician, plumber, or artisan.</small>
           </div>
         </div>
         <div class="col-md-3">
           <div class="gvp-card p-3 text-center h-100">
             <div class="display-6 text-info mb-2">3</div>
-            <h6 class="fw-bold">3. On-Site Action</h6>
-            <small class="text-muted">Technician inspects and repairs the reported issue on-site.</small>
+            <h6 class="fw-bold" data-i18n="about_step3_title">3. On-Site Rectification</h6>
+            <small class="text-muted" data-i18n="about_step3_desc">Maintenance technician inspects the location and executes necessary repair work.</small>
           </div>
         </div>
         <div class="col-md-3">
           <div class="gvp-card p-3 text-center h-100">
             <div class="display-6 text-success mb-2">4</div>
-            <h6 class="fw-bold">4. Verification & Closure</h6>
-            <small class="text-muted">Ticket status updated to Resolved with email confirmation to user.</small>
+            <h6 class="fw-bold" data-i18n="about_step4_title">4. Verification &amp; Closure</h6>
+            <small class="text-muted" data-i18n="about_step4_desc">Work is inspected, marked as resolved, and user receives closure confirmation.</small>
           </div>
         </div>
       </div>
@@ -118,13 +139,14 @@
 
   <!-- FOOTER -->
   <footer>
-    <div class="container text-center small text-light-50">
-      © 2026 Gujarat Vidyapith. Mari-Fariyaad Portal.
+    <div class="container text-center small text-light-50" data-i18n="footer_rights">
+      © 2026 Gujarat Vidyapith. All Rights Reserved. Mari-Fariyaad Estate Portal.
     </div>
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="/static/js/main.js" th:src="@{/js/main.js}"></script>
-  <script src="/static/js/virtual-keyboard.js" th:src="@{/js/virtual-keyboard.js}"></script>
+  <script src="../static/js/translations.js" th:src="@{/js/translations.js}"></script>
+  <script src="../static/js/main.js" th:src="@{/js/main.js}"></script>
+  <script src="../static/js/virtual-keyboard.js" th:src="@{/js/virtual-keyboard.js}"></script>
 </body>
 </html>
