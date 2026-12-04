@@ -25,8 +25,6 @@ public class Complaint {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @NotBlank(message = "Ticket ID is required")
-    @Size(max = 30, message = "Ticket ID cannot exceed 30 characters")
     @Column(nullable = false, unique = true, length = 30)
     private String ticketId;
 
@@ -34,8 +32,6 @@ public class Complaint {
     @JoinColumn(name = "user_id", nullable = false)
     private User user;
 
-    @NotBlank(message = "Complaint title is required")
-    @Size(max = 255, message = "Title cannot exceed 255 characters")
     @Column(nullable = false, length = 255)
     private String title;
 
